@@ -16,6 +16,12 @@
 
 ## 安装
 
+0. 取一份代码：
+
+   ```bash
+   git clone https://github.com/Sostay/zen-user-styles.git
+   ```
+
 1. 在 Zen 里打开 `about:support` → **配置文件夹** → 打开 Open Folder → 进入 `chrome/` 目录
 2. 把本仓库的 `userChrome.css`、`userContent.css` 复制进去（已有文件先备份）
 3. `about:config` 确认 `toolkit.legacyUserProfileCustomizations.stylesheets` = `true`
@@ -28,6 +34,15 @@ pwsh -File .\install.ps1
 # 有多个配置文件夹时：
 pwsh -File .\install.ps1 -ProfileDir "C:\Users\<you>\AppData\Roaming\zen\Profiles\<profile>"
 ```
+
+## 更新
+
+```bash
+git pull
+pwsh -File .\install.ps1     # 覆盖前会自动备份到 <name>.backup-<时间戳>.css
+```
+
+然后重启 Zen。
 
 ## 这套样式做了什么
 
