@@ -1,0 +1,16 @@
+# Zen 自动生成的 mod 样式，不要纳入版本管理
+zen-themes.css
+
+# 本地备份
+*.backup-*.css
+*.bak
+*.bak.*
+
+# Zen 引擎缓存 / 第三方 sine-mods
+engine.zip
+sine-mods/
+
+# 系统杂项
+Thumbs.db
+desktop.ini
+.DS_Store

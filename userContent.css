@@ -1,0 +1,147 @@
+@-moz-document url-prefix("about:addons") {
+
+    html,
+    body {
+        overflow-x: hidden !important;
+    }
+
+    html,
+    body,
+    .sticky-container,
+    .main-search,
+    .main-heading {
+        background: none !important;
+        background-color: unset !important;
+        box-shadow: none !important;
+    }
+
+    #main {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        box-sizing: border-box !important;
+        overflow-x: hidden !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    addon-list {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 0 16px !important;
+        /* 添加左右内边距避免贴边 */
+    }
+
+    addon-list section {
+        display: grid !important;
+        gap: 16px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 响应式列数 */
+    addon-list section {
+        grid-template-columns: 1fr !important;
+        max-width: 80% !important;
+    }
+
+    @media (min-width: 700px) {
+        addon-list section {
+            grid-template-columns: repeat(2, 1fr) !important;
+        }
+    }
+
+    @media (min-width: 1100px) {
+        addon-list section {
+            grid-template-columns: repeat(3, 1fr) !important;
+        }
+    }
+
+    @media (min-width: 1500px) {
+        addon-list section {
+            grid-template-columns: repeat(4, 1fr) !important;
+        }
+    }
+
+    @media (min-width: 1900px) {
+        addon-list section {
+            grid-template-columns: repeat(5, 1fr) !important;
+        }
+    }
+
+    addon-card {
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    addon-card .card-contents .addon-name-container {
+        flex-wrap: inherit !important;
+    }
+
+    addon-card[expanded="true"] .card.addon {
+        width: 670px !important;
+    }
+
+    addon-list section .list-section-heading,
+    addon-list #empty-addons-message {
+        grid-column: 1 / -1 !important;
+    }
+
+    #main addon-shortcuts .card.card-no-hover.shortcut {
+        width: 670px !important;
+    }
+}
+
+/* 匹配所有 about: 开头的页面，但排除 about:blank, about:newtab, about:home */
+@-moz-document regexp("about:(?!blank|newtab|home).*") {
+
+    html,
+    body,
+    vbox.navigation,
+    vbox.main-content {
+        background: none !important;
+        background-color: unset !important;
+        box-shadow: none !important;
+    }
+
+    #preferences-stack .main-content vbox.pane-container {
+        width: auto !important;
+    }
+
+    groupbox {
+        background: #00000090 !important;
+        background-color: #00000090 !important;
+        box-shadow: rgb(48, 48, 46) 0px 0px 0px 1px, rgba(0, 0, 0, 0.48) 0px 24px 48px -8px, rgba(0, 0, 0, 0.24) 0px 4px 12px -1px;
+        backdrop-filter: blur(10px) !important;
+    }
+
+    * {
+        --background-color-canvas: #00000000 !important;
+        --color-gray-80: #00000050 !important;
+        --toggle-dot-background-color-on-pressed: #FFFC !important;
+    }
+}
+
+/* 浏览器设置页弹出窗口内部背景 */
+window#PermissionsDialog,
+window#PermissionsDialog dialog {
+    background: #00000000 !important;
+    background-color: #00000000 !important;
+}
+
+* {
+    --color-gray-80: #00000050 !important;
+    --zen-dialog-background: #00000000 !important;
+}
+
+menupopup,
+vbox.dialogBox {
+    background: #00000090 !important;
+    background-color: #00000090 !important;
+    box-shadow: rgba(48, 48, 46, 0) 0px 0px 0px 1px, rgba(0, 0, 0, 0.48) 0px 24px 48px -8px, rgba(0, 0, 0, 0.24) 0px 4px 12px -1px;
+    backdrop-filter: blur(10px) !important;
+}
+
+/* 1.18.1b 设置页增加边距 */
+groupbox {
+    padding: var(--space-xxlarge) !important;
+    border-radius: 5px !important;
+}
